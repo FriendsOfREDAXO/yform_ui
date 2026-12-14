@@ -49,7 +49,7 @@
                 isset($_GET['func'])
                 && ($_GET['func'] === 'edit' || $_GET['func'] === 'add')
                 && !str_contains($currentPage, 'yform/manager/table_field')
-                && !str_contains($currentPage, 'yform/email/index')
+                && !str_contains($currentPage, 'yform/email')
                 && !str_contains($currentPage, 'yform/manager/table_edit')
                 && !str_contains($currentPage, 'yrewrite/domains')
                 && !str_contains($currentPage, 'yrewrite/alias_domains')

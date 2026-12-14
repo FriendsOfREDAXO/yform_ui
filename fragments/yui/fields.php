@@ -23,14 +23,13 @@ foreach ($this->objparams['form_output'] as $index => $field) {
         $sql->setWhere(['name' => $this->objparams['values'][$index]->name, 'table_name' => $this->objparams['main_table']]);
         $sql->select();
 
-        if ($sql->getRows()) {
-            /** customize default width if needed */
-            $defaultWidth = '100%';
-            $width = $sql->getValue('yform_ui_width') ?: $defaultWidth;
+        /** customize default width if needed */
+        $defaultWidth = '100%';
+        /** Felder ohne Eintrag in rex_yform_field (z. B. E-Mail-Templates) nicht verschlucken, sondern in Standardbreite ausgeben (#22) */
+        $width = $sql->getRows() ? ($sql->getValue('yform_ui_width') ?: $defaultWidth) : $defaultWidth;
 
-            /** customize column if needed */
-            echo '<div class="yform-col" style="width:' . $width . ';">' . $field . '</div>';
-        }
+        /** customize column if needed */
+        echo '<div class="yform-col" style="width:' . $width . ';">' . $field . '</div>';
     }
     elseif (YUi::isHtml($this->objparams['values'][$index]->type)) {
         echo $field;
